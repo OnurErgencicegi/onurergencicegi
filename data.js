@@ -1054,7 +1054,7 @@ const SITE_DATA = {
       "cover": "assets/covers/derdime_ayet.jpg"
     }
   ],
-  "latest_work": ["Çelik Mermer", "Mehmet Karcı Su Tesisat", "Tiger Fitness"],
+  "latest_work": ["Lumina Diş Polikliniği", "Çelik Mermer", "Mehmet Karcı Su Tesisat", "Tiger Fitness"],
   // "Yaptığım siteler" bölümündeki A4 kâğıtlar. Görsel: assets/sites/<slug>.jpg (tools/shoot.js üretir).
   // frame:true => görsel yoksa canlı siteyi kâğıdın içinde gösterir (siteniz iframe'e izin veriyorsa).
   "site_shots": [

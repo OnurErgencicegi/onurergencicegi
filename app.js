@@ -20,6 +20,8 @@ const UI = {
     en: "Brochures for the sites I built. Click a sheet to read it, then jump to the live site.",
     tr: "Yaptığım siteler için hazırladığım broşürler. Bir kâğıda tıklayınca broşür açılır, oradan canlı siteye geçebilirsin.",
   },
+  mq_prev: { en: "Previous", tr: "Önceki" },
+  mq_next: { en: "Next", tr: "Sonraki" },
   open_site: { en: "↗ Open site", tr: "↗ Siteyi aç" },
   education: { en: "Education", tr: "Eğitim" },
   nothing_yet: { en: "Nothing listed yet.", tr: "Henüz bir şey eklenmedi." },
@@ -250,8 +252,8 @@ function hostOf(u) { try { return new URL(u).host.replace(/^www\./, ""); } catch
 function sheetHtml(s, hidden) {
   const frame = s.frame ? "1" : "";
   const pdf = s.pdf ? ` data-pdf="${esc(s.pdf)}" data-pdf-title="${esc(s.title)}"` : "";
-  return `<a class="sheet-link" href="${esc(s.url)}" target="_blank" rel="noopener"${pdf}${hidden ? ' aria-hidden="true" tabindex="-1"' : ""} title="${esc(s.pdf ? t("preview_presentation") : t("open_site"))}">
-    <span class="sheet"><span class="sheet-page" data-url="${esc(s.url)}" data-title="${esc(s.title)}" data-frame="${frame}"><img src="${esc(s.img)}" alt="${esc(s.title)}" loading="lazy" onerror="sheetFailed(this)"></span></span>
+  return `<a class="sheet-link" draggable="false" href="${esc(s.url)}" target="_blank" rel="noopener"${pdf}${hidden ? ' aria-hidden="true" tabindex="-1"' : ""} title="${esc(s.pdf ? t("preview_presentation") : t("open_site"))}">
+    <span class="sheet"><span class="sheet-page" data-url="${esc(s.url)}" data-title="${esc(s.title)}" data-frame="${frame}"><img src="${esc(s.img)}" alt="${esc(s.title)}" draggable="false" loading="lazy" onerror="sheetFailed(this)"></span></span>
     <span class="sheet-cap"><b>${esc(s.title)}</b><small>${esc(hostOf(s.url))}</small></span>
   </a>`;
 }
@@ -285,9 +287,100 @@ function renderShowcase() {
   let half = items.slice();
   while (half.length < 6) half = half.concat(items);
   const dur = half.length * 7;
-  root.innerHTML = `<div class="marquee"><div class="marquee-track" style="--dur:${dur}s">
-    ${half.map((s) => sheetHtml(s, false)).join("")}${half.map((s) => sheetHtml(s, true)).join("")}
-  </div></div>`;
+  root.innerHTML = `<div class="mq-wrap">
+    <button type="button" class="mq-btn prev" aria-label="${esc(t("mq_prev"))}">‹</button>
+    <div class="marquee" tabindex="0" role="region" aria-label="${esc(t("sites_title"))}"><div class="marquee-track">
+      ${half.map((s) => sheetHtml(s, false)).join("")}${half.map((s) => sheetHtml(s, true)).join("")}
+    </div></div>
+    <button type="button" class="mq-btn next" aria-label="${esc(t("mq_next"))}">›</button>
+  </div>`;
+  initMarquee(root);
+}
+
+// Sliding sheets: auto-scroll that the visitor can take over — mouse drag, touch swipe, wheel,
+// arrow buttons or keyboard. Auto-scroll pauses while hovering/touching and resumes after a short idle.
+let mqRaf = 0;
+function initMarquee(root) {
+  cancelAnimationFrame(mqRaf);
+  const el = root.querySelector(".marquee"), track = root.querySelector(".marquee-track");
+  if (!el || !track) return;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const SPEED = 38; // px / second
+  let pos = 1, ours = 1, hover = false, down = false, captured = false;
+  let startX = 0, lastX = 0, moved = 0, dragged = false, resumeAt = 0, last = performance.now();
+
+  const gap = () => parseFloat(getComputedStyle(track).columnGap) || 0;
+  const loopW = () => (track.offsetWidth + gap()) / 2;   // width of one half incl. trailing gap
+  // two identical halves => jumping by one half looks seamless in both directions
+  function normalize() {
+    const L = loopW(); if (!L) return false;
+    let x = el.scrollLeft, moved_ = false;
+    if (x >= L + 1) { x -= L; moved_ = true; } else if (x < 1) { x += L; moved_ = true; }
+    if (moved_) el.scrollLeft = x;
+    return moved_;
+  }
+  const bump = (ms) => { resumeAt = performance.now() + ms; };
+
+  if (!reduce) requestAnimationFrame(() => { el.scrollLeft = 1; pos = el.scrollLeft; ours = pos; });
+
+  el.addEventListener("scroll", () => {
+    const user = Math.abs(el.scrollLeft - ours) > 1.5;
+    if (user) bump(2500);
+    if (!reduce) normalize();
+    if (user || !reduce) { if (user) pos = el.scrollLeft; }
+    ours = el.scrollLeft;
+  }, { passive: true });
+
+  // mouse: drag to scroll (touch uses native swipe)
+  el.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") hover = true; });
+  el.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") { hover = false; if (!down) bump(800); } });
+  el.addEventListener("pointerdown", (e) => {
+    if (e.pointerType !== "mouse" || e.button !== 0) return;
+    down = true; captured = false; moved = 0; dragged = false; startX = lastX = e.clientX;
+  });
+  el.addEventListener("pointermove", (e) => {
+    if (!down) return;
+    moved = Math.max(moved, Math.abs(e.clientX - startX));
+    if (moved > 5 && !captured) { captured = true; dragged = true; el.classList.add("dragging"); try { el.setPointerCapture(e.pointerId); } catch {} }
+    if (!captured) return;
+    el.scrollLeft -= e.clientX - lastX; lastX = e.clientX;
+    if (!reduce) normalize();
+    pos = el.scrollLeft; ours = pos;
+  });
+  const endDrag = () => {
+    if (!down) return;
+    down = false; captured = false; el.classList.remove("dragging"); bump(1500);
+    setTimeout(() => { dragged = false; }, 60);
+  };
+  el.addEventListener("pointerup", endDrag);
+  el.addEventListener("pointercancel", endDrag);
+  // a drag must not count as a click on a sheet
+  el.addEventListener("click", (e) => { if (dragged) { e.preventDefault(); e.stopPropagation(); } }, true);
+  el.addEventListener("dragstart", (e) => e.preventDefault());
+
+  // touch: pause while the finger is down, keep paused through the swipe's momentum
+  el.addEventListener("touchstart", () => { resumeAt = Infinity; }, { passive: true });
+  el.addEventListener("touchend", () => bump(2500), { passive: true });
+  el.addEventListener("touchcancel", () => bump(2500), { passive: true });
+
+  // arrow buttons (desktop)
+  root.querySelectorAll(".mq-btn").forEach((b) => b.addEventListener("click", () => {
+    const step = (el.querySelector(".sheet-link")?.offsetWidth || 250) + gap();
+    bump(3500);
+    el.scrollBy({ left: b.classList.contains("next") ? step : -step, behavior: "smooth" });
+  }));
+  el.addEventListener("focusin", () => bump(5000));
+
+  function tick(now) {
+    const dt = Math.min(now - last, 50) / 1000; last = now;
+    if (!reduce && !hover && !down && !document.hidden && now >= resumeAt) {
+      pos += SPEED * dt;
+      el.scrollLeft = pos; ours = el.scrollLeft;
+      if (normalize()) { pos = el.scrollLeft; ours = pos; }
+    }
+    mqRaf = requestAnimationFrame(tick);
+  }
+  mqRaf = requestAnimationFrame(tick);
 }
 window.addEventListener("resize", fitFrames);
 

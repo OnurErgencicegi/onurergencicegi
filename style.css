@@ -469,18 +469,30 @@ a.project-cover { display: block; text-decoration: none; }
 
 /* ---- "Websites I've built": A4 sheets sliding sideways ---- */
 .showcase { --sw: 250px; --gap: 1.6rem; }
+.mq-wrap { position: relative; }
 .marquee {
-  overflow: hidden; padding: 1.1rem 0 0.4rem;
+  overflow-x: auto; overflow-y: hidden; padding: 1.1rem 0 0.4rem;
+  scrollbar-width: none; -ms-overflow-style: none; overscroll-behavior-x: contain;
+  cursor: grab; -webkit-user-select: none; user-select: none;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
           mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
 }
-.marquee-track {
-  display: flex; gap: var(--gap); width: max-content;
-  animation: marquee var(--dur, 42s) linear infinite;
+.marquee::-webkit-scrollbar { display: none; }
+.marquee:focus-visible { outline: 1px solid var(--blood-bright); outline-offset: 4px; }
+.marquee.dragging { cursor: grabbing; }
+.marquee.dragging .sheet { transition: none; }
+.marquee.dragging .sheet-link { pointer-events: none; }
+.marquee-track { display: flex; gap: var(--gap); width: max-content; }
+.sheet-link, .sheet-page img { -webkit-user-drag: none; }
+.mq-btn {
+  position: absolute; top: 42%; z-index: 3; width: 44px; height: 44px; border-radius: 50%;
+  display: grid; place-items: center; padding: 0 0 4px; font-size: 1.7rem; line-height: 1;
+  color: var(--bone); background: rgba(10,8,6,0.72); border: 1px solid rgba(255,255,255,0.25);
+  cursor: pointer; transition: border-color .2s, background .2s;
 }
-.marquee:hover .marquee-track, .marquee:focus-within .marquee-track { animation-play-state: paused; }
-/* track = two identical halves + one gap, so shifting by half + half a gap loops seamlessly */
-@keyframes marquee { to { transform: translateX(calc(-50% - var(--gap) / 2)); } }
+.mq-btn:hover, .mq-btn:focus-visible { border-color: var(--blood-bright); background: rgba(10,8,6,0.9); }
+.mq-btn.prev { left: 0.2rem; } .mq-btn.next { right: 0.2rem; }
+@media (hover: none) { .mq-btn { display: none; } }
 
 .sheet-link { flex: 0 0 auto; width: var(--sw); display: flex; flex-direction: column; gap: 0.7rem; text-decoration: none; color: inherit; outline-offset: 6px; }
 .sheet {
@@ -535,7 +547,7 @@ a.project-cover { display: block; text-decoration: none; }
 
 @media (max-width: 760px) { .showcase { --sw: 190px; --gap: 1.2rem; } }
 @media (prefers-reduced-motion: reduce) {
-  .marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
-  .marquee-track, .sheet-page img, .frame-pan { animation: none; }
+  .marquee { -webkit-mask-image: none; mask-image: none; }
+  .sheet-page img, .frame-pan { animation: none; }
   .sheet-link[aria-hidden="true"] { display: none; }
 }
