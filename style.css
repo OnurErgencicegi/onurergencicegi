@@ -513,9 +513,9 @@ a.project-cover { display: block; text-decoration: none; }
 
 /* fallback 1: live site shown inside the sheet */
 .sheet-page.is-frame { background: #fff; }
-.frame-pan { position: absolute; top: 0; left: 0; animation: frame-pan 22s ease-in-out infinite alternate; }
+.frame-pan { position: absolute; top: 0; left: 0; width: 1280px; animation: frame-pan 22s ease-in-out infinite alternate; }
 .frame-pan iframe {
-  display: block; width: 1280px; height: 3600px; border: 0; background: #fff;
+  display: block; width: 1280px; max-width: none; height: 3600px; border: 0; background: #fff;
   transform: scale(var(--k, 0.2)); transform-origin: 0 0; pointer-events: none;
 }
 @keyframes frame-pan { from { transform: translateY(0); } to { transform: translateY(var(--pan, 0px)); } }
