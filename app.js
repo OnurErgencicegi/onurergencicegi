@@ -17,8 +17,8 @@ const UI = {
   currently_working_on: { en: "Latest work", tr: "Son yaptığım işler" },
   sites_title: { en: "Websites I've built", tr: "Yaptığım siteler" },
   sites_caption: {
-    en: "Full-page views of live sites. Click a sheet to open the site.",
-    tr: "Canlıdaki sitelerin tam sayfa görünümü. Bir kâğıda tıklayınca site açılır.",
+    en: "Brochures for the sites I built. Click a sheet to read it, then jump to the live site.",
+    tr: "Yaptığım siteler için hazırladığım broşürler. Bir kâğıda tıklayınca broşür açılır, oradan canlı siteye geçebilirsin.",
   },
   open_site: { en: "↗ Open site", tr: "↗ Siteyi aç" },
   education: { en: "Education", tr: "Eğitim" },
@@ -249,7 +249,8 @@ function hostOf(u) { try { return new URL(u).host.replace(/^www\./, ""); } catch
 
 function sheetHtml(s, hidden) {
   const frame = s.frame ? "1" : "";
-  return `<a class="sheet-link" href="${esc(s.url)}" target="_blank" rel="noopener"${hidden ? ' aria-hidden="true" tabindex="-1"' : ""} title="${esc(t("open_site"))}">
+  const pdf = s.pdf ? ` data-pdf="${esc(s.pdf)}" data-pdf-title="${esc(s.title)}"` : "";
+  return `<a class="sheet-link" href="${esc(s.url)}" target="_blank" rel="noopener"${pdf}${hidden ? ' aria-hidden="true" tabindex="-1"' : ""} title="${esc(s.pdf ? t("preview_presentation") : t("open_site"))}">
     <span class="sheet"><span class="sheet-page" data-url="${esc(s.url)}" data-title="${esc(s.title)}" data-frame="${frame}"><img src="${esc(s.img)}" alt="${esc(s.title)}" loading="lazy" onerror="sheetFailed(this)"></span></span>
     <span class="sheet-cap"><b>${esc(s.title)}</b><small>${esc(hostOf(s.url))}</small></span>
   </a>`;
@@ -289,6 +290,18 @@ function renderShowcase() {
   </div></div>`;
 }
 window.addEventListener("resize", fitFrames);
+
+// Sheet click: brochure preview first (with a link to the live site); Ctrl/middle-click still opens the site.
+document.addEventListener("click", (e) => {
+  const a = e.target.closest && e.target.closest(".sheet-link[data-pdf]");
+  if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
+  e.preventDefault();
+  openModal(`
+    <h3>${esc(a.dataset.pdfTitle)}</h3>
+    <p style="margin:0 0 .6rem"><a class="btn" href="${esc(a.href)}" target="_blank" rel="noopener">${esc(t("open_site"))}</a></p>
+    <embed src="${esc(a.dataset.pdf)}#view=FitH&navpanes=0" type="application/pdf">
+  `);
+});
 
 // ============================================================================
 // Render: Personal — Story
