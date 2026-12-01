@@ -840,6 +840,60 @@ const SITE_DATA = {
   ],
   "past_projects": [
     {
+      "title": "Çelik Mermer",
+      "description": {
+        "en": "Catalog website for a stone and countertop business in Antalya: porcelain, marble and granite patterns you can filter by material and color, view large and request a quote for directly.",
+        "tr": "Antalya'daki bir mermer ve tezgâh işletmesi için katalog sitesi: porselen, mermer ve granit desenleri malzemeye ve renge göre süzülür, büyük görünümde incelenir ve doğrudan teklif istenir."
+      },
+      "status": {
+        "en": "Completed · Live",
+        "tr": "Tamamlandı · Canlıda"
+      },
+      "link": "https://celik-mermer.onurergencicegiii.workers.dev",
+      "images": [],
+      "what": {
+        "en": "Çelik Mermer is the web presence of an Antalya stone business. The home page introduces the company, and the catalog page is the heart of the site: porcelain, marble and granite patterns that visitors can filter by material and color. Tapping a pattern opens a large viewer with arrows to flip through the others, showing its color, surface and intended use. Every pattern has a request-a-quote button, and a short note reminds visitors that real slab color can vary with light and batch, so the sample can be checked together before deciding.",
+        "tr": "Çelik Mermer, Antalya'daki bir taş işletmesinin web yüzü. Ana sayfa firmayı tanıtıyor; sitenin asıl işi katalog sayfasında: porselen, mermer ve granit desenleri malzemeye ve renge göre süzülebiliyor. Bir desene dokununca büyük görüntüleyici açılıyor; oklarla diğer desenlere geçilebiliyor, rengi, yüzeyi ve kullanım yeri görülebiliyor. Her desende teklif iste butonu var; plaka renginin ışığa ve partiye göre değişebileceğini hatırlatan kısa bir not da seçimden önce numunenin birlikte görülmesini sağlıyor."
+      },
+      "how": {
+        "en": "A lightweight multi-page site written in plain HTML, CSS and JavaScript and served from Cloudflare Workers. The catalog filters run in the browser, so narrowing by material or color needs no page reload, and the pattern viewer opens over the page with previous and next arrows. A quote request is not a long form: the button takes the visitor straight to the business's Instagram conversation.",
+        "tr": "Düz HTML, CSS ve JavaScript ile yazılmış, Cloudflare Workers üzerinden yayınlanan hafif, çok sayfalı bir site. Katalogdaki süzgeçler tarayıcıda çalışıyor; malzeme veya renge göre daraltmak için sayfa yenilemek gerekmiyor, desen görüntüleyici sayfanın üstünde önceki ve sonraki oklarıyla açılıyor. Teklif isteği uzun bir form değil: buton ziyaretçiyi doğrudan işletmenin Instagram yazışmasına götürüyor.",
+      },
+      "story": {
+        "en": "People choose countertop stone with their eyes, not from a spec sheet. The site is built around that: pattern photos first, filters to narrow them down, and one clear step to ask for a quote. Text is kept short so the stone does the talking.",
+        "tr": "İnsanlar tezgâh taşını teknik bir tablodan değil, gözüyle seçer. Site buna göre kuruldu: önce desen fotoğrafları, onları daraltan süzgeçler ve teklif istemek için tek net adım. Metin kısa tutuldu; taş kendi başına konuşuyor."
+      },
+      "attachment": "assets/attachments/celik_mermer_brosur.pdf",
+      "cover": "assets/covers/celik_mermer.jpg"
+    },
+    {
+      "title": "Mehmet Karcı Su Tesisat",
+      "description": {
+        "en": "Website for a 24/7 plumbing service in Mersin: drain unblocking, leak detection, solar water heater repair and sanitary installation, with one-tap call and WhatsApp buttons and a search-focused page for each service.",
+        "tr": "Mersin'de 7/24 hizmet veren bir su tesisatçısı için web sitesi: gider açma, su kaçağı tespiti, güneş enerjisi (Günısı) tamiri ve sıhhi tesisat; tek dokunuşla arama ve WhatsApp butonları, her hizmet için aramaya yönelik ayrı sayfalar."
+      },
+      "status": {
+        "en": "Completed · Live",
+        "tr": "Tamamlandı · Canlıda"
+      },
+      "link": "https://karcitesisat.com",
+      "images": [],
+      "what": {
+        "en": "The site of Mehmet Karcı Su Tesisat, a plumbing service covering all of Mersin around the clock. Visitors arrive with a problem, so the page opens with a call button and a WhatsApp button that pre-fills a message. Services are grouped into four: drain unblocking, water and sanitary installation, solar water heater (Günısı) repair, and bathroom and kitchen fittings. A section built around the symptoms people actually search for (\"no hot water from the solar heater\", \"the tank is leaking\"), a before-and-after repair photo, the list of districts served and a long FAQ answer the questions people ask before they call.",
+        "tr": "Mehmet Karcı Su Tesisat'ın sitesi; Mersin'in her yerine günün 24 saati hizmet veren bir tesisatçı. Ziyaretçi bir sorunla geldiği için sayfa, arama butonu ve mesajı hazır yazılı gelen bir WhatsApp butonuyla açılıyor. Hizmetler dört grupta toplanıyor: gider açma, su ve sıhhi tesisat, güneş enerjisi (Günısı) tamiri, banyo ve mutfak montajı. İnsanların gerçekten aradığı belirtiler üzerine kurulu bir bölüm (\"Günısıdan sıcak su gelmiyor\", \"depo su kaçırıyor\"), önce-sonra onarım fotoğrafı, hizmet verilen ilçelerin listesi ve uzun bir SSS, aramadan önce akla gelen soruları yanıtlıyor."
+      },
+      "how": {
+        "en": "A mobile-first site where each service group has its own landing page (drain unblocking, leak detection, solar heater, bathroom and kitchen), so a search for one job can land on the right page. Titles, descriptions, canonical links and social preview images are set for search and sharing, and the call and WhatsApp buttons repeat down the page so the next step is never more than a tap away.",
+        "tr": "Önce mobil düşünülmüş bir site; her hizmet grubunun kendi sayfası var (gider açma, su kaçağı, Günısı, banyo ve mutfak), böylece bir işe dair arama doğru sayfaya düşebiliyor. Başlıklar, açıklamalar, canonical bağlantılar ve sosyal paylaşım görselleri arama ve paylaşım için ayarlı; arama ve WhatsApp butonları sayfa boyunca tekrarlandığı için bir sonraki adım hep tek dokunuş uzakta.",
+      },
+      "story": {
+        "en": "A plumber is called in a moment of stress: water on the floor, a blocked toilet at night. The site is written for that moment: plain language, a phone number you can tap, the price talked through before work starts, and real before-and-after photos instead of big claims.",
+        "tr": "Tesisatçı, stresli bir anda aranır: yerde su, gece tıkanan bir klozet. Site o an için yazıldı: sade dil, dokunup aranabilen bir numara, işe başlamadan konuşulan fiyat ve büyük iddialar yerine gerçek önce-sonra fotoğrafları."
+      },
+      "attachment": "assets/attachments/karci_tesisat_brosur.pdf",
+      "cover": "assets/covers/karci_tesisat.jpg"
+    },
+    {
       "title": "Tiger Fitness",
       "description": {
         "en": "Digital fitness platform for Tigers Fitness Fight Club: free workout programs with animated GIFs, plus a QR-code competition system where every machine has its own challenge page, leaderboard and duels.",
@@ -888,8 +942,8 @@ const SITE_DATA = {
         "tr": "Django ile geliştirilmiş bir web uygulaması. Yönetici bilgisayardan kullanır, sakinler telefona uyumlu görünümle bakar. Ekstre satırları havale ve FAST açıklamalarından ayrıştırılır, sakin, daire ve aidat ayıyla eşleştirilir ve kasaya yansımadan önce onaya düşer. Raporlar ve belgeler Excel, Word ve PDF olarak üretilir. En önemsediğim tasarım kararı, raporun sonradan kendini düzeltmesi: geçmiş bir ayın aidatını bugün girsem bile parayı gerçekte ait olduğu aya yazabiliyorum. Sanal POS ile kartla otomatik ödeme ise \"yakında\" olarak duyuruldu."
       },
       "story": {
-        "en": "Every month, a housing-complex manager faces the same question: “What’s in the cash box?” The answer is scattered across three places: a notebook, an Excel file and a WhatsApp group with 49 flats. They never give the same number. Now:\n→ Dues come in, one click marks them “paid” and they flow into the cash book on their own\n→ The debtor list is ready; reminder e-mails and WhatsApp messages go out in one tap\n→ At month end the cash statement comes out as Excel and Word\n→ Board members can see everything but change nothing\n→ A resident can never see another resident’s debt\nThe part I care about most is that the report corrects itself afterwards: even if I enter a past month’s dues today, the money can be booked to the month it actually arrived. Once building management stops being chat and becomes a record, half of the arguments end by themselves.",
-        "tr": "Bir site yöneticisi her ay aynı soruyla uğraşıyor: “Kasada ne var?” Cevabı üç yerde arıyor: bir defter, bir Excel ve 49 daireli WhatsApp grubu. Üçü hiçbir zaman aynı rakamı vermiyor. Şimdi:\n→ Aidat gelir, tek tıkla “ödendi” der ve kasaya kendisi işler\n→ Borçlu listesi hazır; hatırlatma e-postası ve WhatsApp mesajı tek tuşla\n→ Ay sonunda kasa dökümü Excel ve Word olarak çıkar\n→ Kurul üyeleri her şeyi görür, hiçbir şeyi değiştiremez\n→ Sakin başkasının borcunu göremez\nEn çok önemsediğim kısım ise rapor sonradan kendini düzeltiyor: geçmiş bir ayın aidatını bugün girsem bile, para gerçekte geldiği aya yazılabiliyor. Bina yönetimi sohbet konusu olmaktan çıkıp kayıt olduğunda, tartışmaların yarısı kendiliğinden bitiyor."
+        "en": "I'm an apartment manager. Every month I fought the same question: \"What's in the cash box?\" I looked for the answer in three places: a notebook, an Excel file and a WhatsApp group with 49 flats. They never gave the same number. One day I stopped and wrote my own software. Once building management stops being chat and becomes a record, half of the arguments end by themselves.",
+        "tr": "Apartman yöneticisiyim. Her ay aynı soruyla uğraşıyordum: \"Kasada ne var?\" Cevabı üç yerde arıyordum: bir defter, bir Excel ve 49 daireli WhatsApp grubu. Üçü hiçbir zaman aynı rakamı vermiyordu. Bir gün bıraktım. Kendi yazılımımı yazdım. Bina yönetimi sohbet konusu olmaktan çıkıp kayıt olduğunda, tartışmaların yarısı kendiliğinden bitiyor."
       },
       "cover": "assets/covers/konut_yonetim.jpg"
     },
@@ -973,7 +1027,15 @@ const SITE_DATA = {
       "cover": "assets/covers/derdime_ayet.jpg"
     }
   ],
-  "latest_work": ["Tiger Fitness", "LeadCall", "Konut Yönetim"],
+  "latest_work": ["Çelik Mermer", "Mehmet Karcı Su Tesisat", "Tiger Fitness"],
+  // "Yaptığım siteler" bölümündeki A4 kâğıtlar. Görsel: assets/sites/<slug>.jpg (tools/shoot.js üretir).
+  // frame:true => görsel yoksa canlı siteyi kâğıdın içinde gösterir (siteniz iframe'e izin veriyorsa).
+  "site_shots": [
+    { "slug": "celik-mermer", "title": "Çelik Mermer", "url": "https://celik-mermer.onurergencicegiii.workers.dev/", "frame": true },
+    { "slug": "karci-tesisat", "title": "Mehmet Karcı Su Tesisat", "url": "https://karcitesisat.com/", "frame": true },
+    { "slug": "tiger-fitness", "title": "Tiger Fitness", "url": "https://tigersfitness.com" },
+    { "slug": "konut-yonetim", "title": "Konut Yönetim", "url": "https://konutyonetim.net" }
+  ],
   "certificates": [
     {
       "title": {

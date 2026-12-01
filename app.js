@@ -15,6 +15,12 @@ const UI = {
   sub_current: { en: "🚧 Currently working on", tr: "🚧 Şu anda üzerinde çalıştıklarım" },
   sub_past: { en: "🗡 Finished projects", tr: "🗡 Biten projeler" },
   currently_working_on: { en: "Latest work", tr: "Son yaptığım işler" },
+  sites_title: { en: "Websites I've built", tr: "Yaptığım siteler" },
+  sites_caption: {
+    en: "Full-page views of live sites. Click a sheet to open the site.",
+    tr: "Canlıdaki sitelerin tam sayfa görünümü. Bir kâğıda tıklayınca site açılır.",
+  },
+  open_site: { en: "↗ Open site", tr: "↗ Siteyi aç" },
   education: { en: "Education", tr: "Eğitim" },
   nothing_yet: { en: "Nothing listed yet.", tr: "Henüz bir şey eklenmedi." },
   long_story_short: { en: "Long story short", tr: "Uzun lafın kısası" },
@@ -94,6 +100,8 @@ function renderLabels() {
   document.querySelector('[data-subtab2="past"]').textContent = t("sub_past");
 
   document.getElementById("lbl-currently-working").textContent = t("currently_working_on");
+  document.getElementById("lbl-sites").textContent = t("sites_title");
+  document.getElementById("lbl-sites-caption").textContent = t("sites_caption");
   document.getElementById("lbl-education").textContent = t("education");
   document.getElementById("lbl-gpa").textContent = t("gpa_label");
 
@@ -176,9 +184,18 @@ function projectCardHtml(p, ctx) {
     attachmentHtml = `<p style="color:var(--muted); font-size:0.85rem;">${esc(t("no_attachment"))}</p>`;
   }
 
-  const coverHtml = (p.cover && p.attachment)
-    ? `<button type="button" class="project-cover" data-pdf-preview="${esc(p.attachment)}" data-pdf-title="${esc(p.title)}" title="${esc(t("preview_presentation"))}"><img src="${esc(p.cover)}" alt="${esc(p.title)}"></button>`
+  // Cover click: if the project has a live site, the image opens it;
+  // otherwise (no link) it falls back to the PDF preview.
+  const coverImg = p.cover
+    ? `<img src="${esc(p.cover)}" alt="${esc(p.title)}" onerror="coverFailed(this)">`
     : "";
+  const coverCls = "project-cover" + (p.cover_top ? " site-cover" : "");
+  let coverHtml = "";
+  if (p.cover && p.link) {
+    coverHtml = `<a class="${coverCls}" href="${esc(p.link)}" target="_blank" rel="noopener" data-hint="${esc(t("open_site"))}" title="${esc(t("open_site"))}">${coverImg}</a>`;
+  } else if (p.cover && p.attachment) {
+    coverHtml = `<button type="button" class="${coverCls}" data-pdf-preview="${esc(p.attachment)}" data-pdf-title="${esc(p.title)}" title="${esc(t("preview_presentation"))}">${coverImg}</button>`;
+  }
 
   return `
     <div class="project-card${coverHtml ? " has-cover" : ""}" data-key="${key}">
@@ -214,6 +231,64 @@ function bindProjectCardEvents(root) {
     });
   });
 }
+
+// A cover image that fails to load is removed so the card collapses cleanly.
+function coverFailed(img) {
+  const cover = img.closest(".project-cover");
+  const card = img.closest(".project-card");
+  if (cover) cover.remove();
+  if (card) card.classList.remove("has-cover");
+}
+
+// ============================================================================
+// Render: Home — "Websites I've built" (A4 sheets sliding sideways)
+// ============================================================================
+const FRAME_W = 1280, FRAME_H = 3600; // live-preview fallback: desktop width, fixed tall frame
+
+function hostOf(u) { try { return new URL(u).host.replace(/^www\./, ""); } catch { return u; } }
+
+function sheetHtml(s, hidden) {
+  const frame = s.frame ? "1" : "";
+  return `<a class="sheet-link" href="${esc(s.url)}" target="_blank" rel="noopener"${hidden ? ' aria-hidden="true" tabindex="-1"' : ""} title="${esc(t("open_site"))}">
+    <span class="sheet"><span class="sheet-page" data-url="${esc(s.url)}" data-title="${esc(s.title)}" data-frame="${frame}"><img src="${esc(s.img)}" alt="${esc(s.title)}" loading="lazy" onerror="sheetFailed(this)"></span></span>
+    <span class="sheet-cap"><b>${esc(s.title)}</b><small>${esc(hostOf(s.url))}</small></span>
+  </a>`;
+}
+
+function sheetFailed(img) {
+  const page = img.parentElement;
+  if (page.dataset.frame === "1") {
+    page.classList.add("is-frame");
+    page.innerHTML = `<div class="frame-pan"><iframe src="${esc(page.dataset.url)}" title="" tabindex="-1" scrolling="no" loading="lazy" referrerpolicy="no-referrer"></iframe></div>`;
+    fitFrames();
+  } else {
+    page.classList.add("is-ph");
+    page.innerHTML = `<span class="sheet-ph"><b>${esc(page.dataset.title)}</b><small>${esc(hostOf(page.dataset.url))}</small><i></i><i></i><i></i><i></i></span>`;
+  }
+}
+
+function fitFrames() {
+  document.querySelectorAll(".sheet-page.is-frame").forEach((pg) => {
+    const k = pg.clientWidth / FRAME_W;
+    if (!k) return;
+    pg.style.setProperty("--k", k);
+    pg.style.setProperty("--pan", `-${Math.max(0, FRAME_H * k - pg.clientHeight)}px`);
+  });
+}
+
+function renderShowcase() {
+  const root = document.getElementById("showcase");
+  const items = (SITE_DATA.site_shots || []).map((s) => ({ ...s, img: `assets/sites/${s.slug}.jpg` }));
+  if (!items.length) { root.innerHTML = ""; return; }
+  // one "half" must be wider than the viewport for a seamless loop
+  let half = items.slice();
+  while (half.length < 6) half = half.concat(items);
+  const dur = half.length * 7;
+  root.innerHTML = `<div class="marquee"><div class="marquee-track" style="--dur:${dur}s">
+    ${half.map((s) => sheetHtml(s, false)).join("")}${half.map((s) => sheetHtml(s, true)).join("")}
+  </div></div>`;
+}
+window.addEventListener("resize", fitFrames);
 
 // ============================================================================
 // Render: Personal — Story
@@ -447,6 +522,7 @@ function renderAll() {
   document.documentElement.lang = LANG;
   renderLabels();
   renderHome();
+  renderShowcase();
   renderStory();
   renderJournal();
   renderHobbies();
