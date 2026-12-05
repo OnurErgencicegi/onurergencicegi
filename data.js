@@ -840,33 +840,6 @@ const SITE_DATA = {
   ],
   "past_projects": [
     {
-      "title": "Lumina Diş Polikliniği",
-      "description": {
-        "en": "Website for a dental clinic: implants, whitening, orthodontics, clear aligners, zirconia crowns, pediatric dentistry and root canal treatment, with a clear treatment guide and an appointment request form.",
-        "tr": "Bir diş polikliniği için web sitesi: implant, diş beyazlatma, ortodonti, şeffaf plak, zirkonyum kaplama, çocuk diş hekimliği ve kanal tedavisi; anlaşılır tedavi rehberi ve randevu talebi formu."
-      },
-      "status": {
-        "en": "Completed · Live",
-        "tr": "Tamamlandı · Canlıda"
-      },
-      "link": "https://disci-ten.vercel.app",
-      "images": [],
-      "what": {
-        "en": "Lumina is a single-page website for a dental clinic. Visitors see who the clinic is, how it works and what each treatment involves: pick a treatment and read who it suits, how it proceeds and what to know. Clinic photos, a four-step process, frequently asked questions and an appointment form finish the page.",
-        "tr": "Lumina, bir diş polikliniği için tek sayfalık bir web sitesi. Ziyaretçi kliniğin kim olduğunu, nasıl çalıştığını ve her tedavinin neleri kapsadığını görüyor: bir tedavi seçip kimler için uygun olduğunu, nasıl ilerlediğini ve nelere dikkat edilmesi gerektiğini okuyor. Klinik görselleri, dört adımlık süreç, sık sorulan sorular ve randevu formu sayfayı tamamlıyor."
-      },
-      "how": {
-        "en": "A lightweight site written in plain HTML, CSS and JavaScript and hosted on Vercel. Treatment tabs, the FAQ and the mobile menu work without any framework, and the layout adapts from phone to desktop. The images are AI-generated representations, not real patients or doctors.",
-        "tr": "Düz HTML, CSS ve JavaScript ile yazılmış, Vercel üzerinde yayınlanan hafif bir site. Tedavi sekmeleri, sık sorulan sorular ve mobil menü herhangi bir çatı kullanılmadan çalışıyor; yerleşim telefondan masaüstüne uyum sağlıyor. Görseller yapay zekâ ile üretilmiş temsili görsellerdir, gerçek hasta veya hekim değildir."
-      },
-      "story": {
-        "en": "The goal was a clinic site that explains before it sells: calm language, clear treatment descriptions and a visible path from the first visit to follow-up care. A printable brochure of the same content is attached to this project.",
-        "tr": "Hedef, satmadan önce anlatan bir klinik sitesiydi: sakin bir dil, net tedavi açıklamaları ve ilk muayeneden kontrole uzanan görünür bir yol. Aynı içeriğin basılabilir broşürü bu projeye eklendi."
-      },
-      "attachment": "assets/attachments/lumina_dis_brosur.pdf",
-      "cover": "assets/covers/lumina_dis.jpg"
-    },
-    {
       "title": "Çelik Mermer",
       "description": {
         "en": "Catalog website for a stone and countertop business in Antalya: porcelain, marble and granite patterns you can filter by material and color, view large and request a quote for directly.",
@@ -1054,11 +1027,10 @@ const SITE_DATA = {
       "cover": "assets/covers/derdime_ayet.jpg"
     }
   ],
-  "latest_work": ["Lumina Diş Polikliniği", "Çelik Mermer", "Mehmet Karcı Su Tesisat", "Tiger Fitness"],
+  "latest_work": ["Çelik Mermer", "Mehmet Karcı Su Tesisat", "Tiger Fitness"],
   // "Yaptığım siteler" bölümündeki A4 kâğıtlar. Görsel: assets/sites/<slug>.jpg (tools/shoot.js üretir).
   // frame:true => görsel yoksa canlı siteyi kâğıdın içinde gösterir (siteniz iframe'e izin veriyorsa).
   "site_shots": [
-    { "slug": "lumina-dis", "title": "Lumina Diş Polikliniği", "url": "https://disci-ten.vercel.app", "pdf": "assets/attachments/lumina_dis_brosur.pdf" },
     { "slug": "celik-mermer", "title": "Çelik Mermer", "url": "https://celik-mermer.onurergencicegiii.workers.dev/", "pdf": "assets/attachments/celik_mermer_brosur.pdf" },
     { "slug": "karci-tesisat", "title": "Mehmet Karcı Su Tesisat", "url": "https://karcitesisat.com/", "pdf": "assets/attachments/karci_tesisat_brosur.pdf" },
     { "slug": "tiger-fitness", "title": "Tiger Fitness", "url": "https://tigersfitness.com", "pdf": "assets/attachments/tiger_fitness_brosur.pdf" },
