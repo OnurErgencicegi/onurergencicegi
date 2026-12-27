@@ -760,8 +760,8 @@ const SITE_DATA = {
     {
       "title": "Rotala",
       "description": {
-        "en": "Social navigation & city discovery app in Flutter that surfaces popular nearby points of interest based on real-time location, with AI-assisted multi-stop route optimization and a Supabase-powered social layer (follow friends' visited spots & reviews).",
-        "tr": "Flutter ile geliştirilmiş, gerçek zamanlı konuma göre yakındaki popüler noktaları öne çıkaran bir sosyal navigasyon ve şehir keşif uygulaması. AI destekli çok duraklı rota optimizasyonu ve Supabase tabanlı sosyal katman (arkadaşların gezdiği yerleri ve yorumlarını takip etme) içeriyor."
+        "en": "Travel and route app for Türkiye's cities, built with Flutter for iPhone and Android. It gathers places worth seeing on one map, builds a 3 to 15 stop route with a tap, and offers ready-made routes with a story behind them.",
+        "tr": "Türkiye'nin şehirleri için Flutter ile geliştirdiğim gezi ve rota uygulaması. Görülmeye değer yerleri tek haritada topluyor, tek dokunuşla 3 ile 15 durak arasında rota kuruyor ve hikâyesi olan hazır rotalar sunuyor."
       },
       "status": {
         "en": "In Testing",
@@ -771,16 +771,16 @@ const SITE_DATA = {
       "images": [],
       "attachment": "assets/attachments/rotala_sunum.pdf",
       "what": {
-        "en": "Rotala is a social navigation and city discovery app. It uses your real-time location to show popular places nearby, such as cafés, viewpoints, restaurants and landmarks, so you never have to wonder where to go next. You can pick several stops and let the app arrange them into an efficient route instead of planning it by hand. On top of that there is a social layer: follow your friends, see the places they visited and read their reviews. It turns a plain map into a shared, living guide to your city, built around what people around you actually enjoy.",
-        "tr": "Rotala, sosyal navigasyon ve şehir keşif uygulaması. Gerçek zamanlı konumunu kullanarak yakınındaki popüler yerleri (kafeler, manzara noktaları, restoranlar, simge yapılar) gösteriyor; böylece bir sonraki adımda nereye gideceğini düşünmek zorunda kalmıyorsun. Birden fazla durak seçip rotayı elle planlamak yerine uygulamanın senin için verimli bir sıraya dizmesini sağlayabilirsin. Üstüne bir sosyal katman var: arkadaşlarını takip et, gezdikleri yerleri ve yorumlarını gör. Sıradan bir haritayı, çevrendeki insanların gerçekten sevdiği yerlerden oluşan ortak ve canlı bir şehir rehberine dönüştürüyor."
+        "en": "Rotala takes the planning off your hands so you can just go. Pick a city and see the places worth visiting, on the home screen and on a photo map. Say where you start and how many places you want to see, and it builds your route. If you'd rather follow a story, there are ready-made routes, such as the walk through Fatih that historian İlber Ortaylı recommended. You can save the places you dream of, keep the ones you've visited with their photos, and see where your friends have been.",
+        "tr": "Rotala planlama yükünü üstünden alıyor, sana yalnızca gezmek kalıyor. Şehrini seçiyorsun; görülmeye değer yerler hem ana ekranda hem fotoğraflı haritada karşına çıkıyor. Nereden başlayacağını ve kaç yer göreceğini söylüyorsun, rotan hazırlanıyor. Bir hikâyenin peşinden gitmek istersen hazır rotalar var; mesela tarihçi İlber Ortaylı'nın önerdiği Fatih gezisi. Hayalindeki yerleri listene ekleyebiliyor, gezdiklerini fotoğraflarıyla saklayabiliyor, arkadaşlarının nereleri gezdiğini görebiliyorsun."
       },
       "how": {
-        "en": "Rotala is built with Flutter, so a single codebase runs on both Android and iOS. The app reads the device's location and looks up nearby points of interest, ranking them by popularity. For multi-stop trips, an AI-assisted step takes the places you selected and works out a sensible visiting order to cut down travel time. Supabase powers the social side: authentication, the follow system, and storage for visited spots and reviews, so friends' activity shows up quickly. The interface keeps the map at the center with lightweight cards for details, which keeps everything fast and simple to use on the go.",
-        "tr": "Rotala Flutter ile geliştirildi; tek bir kod tabanı hem Android hem iOS'ta çalışıyor. Uygulama cihazın konumunu okuyup yakındaki ilgi çekici noktaları buluyor ve popülerliğe göre sıralıyor. Çok duraklı gezilerde AI destekli bir adım, seçtiğin yerleri alıp yol süresini kısaltacak mantıklı bir gezi sırası çıkarıyor. Sosyal tarafı Supabase yönetiyor: kimlik doğrulama, takip sistemi, gezilen yerlerin ve yorumların saklanması; böylece arkadaşlarının hareketleri hızlıca görünüyor. Arayüzde harita merkezde, detaylar hafif kartlarda yer alıyor; bu da her şeyi hızlı ve yolda kullanması kolay tutuyor."
+        "en": "The app is written in Flutter, so one codebase runs on both iPhone and Android. Routes are built by an algorithm on a Python (FastAPI) server: it takes your starting point, the number of stops and your preferences, picks the places and puts them in order. Accounts, friendships, visited places and photos are kept in Supabase. The map uses OpenStreetMap data, and place pages show a short Wikipedia summary.",
+        "tr": "Uygulama Flutter ile yazıldı; tek kod tabanı hem iPhone'da hem Android'de çalışıyor. Rotaları Python (FastAPI) sunucusundaki bir algoritma kuruyor: başlangıç noktanı, durak sayısını ve tercihlerini alıp yerleri seçiyor ve sıraya diziyor. Hesaplar, arkadaşlıklar, gezilen yerler ve fotoğraflar Supabase'de tutuluyor. Harita OpenStreetMap verisini kullanıyor, mekân sayfalarında kısa bir Vikipedi özeti yer alıyor."
       },
       "story": {
-        "en": "Rotala is where I first learned what it takes to build a product around one clear problem instead of a pile of features. Exploring a city usually means juggling map apps, review sites and messages from friends, and I wanted all of that in one place. Building it taught me about location services, backend design and, above all, listening to real user needs. That focus became the thread running through everything I've built since; Helal Gezi is a direct result of it. Rotala is still in testing, and each round of feedback shapes what it becomes.",
-        "tr": "Rotala, tek bir özellik yığını yerine net bir probleme odaklanan ürün geliştirmenin ne demek olduğunu ilk öğrendiğim proje. Bir şehri keşfetmek çoğu zaman harita uygulamaları, yorum siteleri ve arkadaş mesajları arasında gidip gelmek demek; ben hepsini tek yerde toplamak istedim. Geliştirirken konum servislerini, backend tasarımını ve en önemlisi gerçek kullanıcı ihtiyacını dinlemeyi öğrendim. Bu odak, sonrasında geliştirdiğim her projenin ortak paydası oldu; Helal Gezi de bunun doğrudan sonucu. Rotala hâlâ test aşamasında ve gelen her geri bildirim onu şekillendiriyor."
+        "en": "Exploring a city usually means juggling map apps, review sites and messages from friends. I wanted all of that in one place. It started under the name RouteMe; over time the name, the design and the server behind it were all renewed, and it became Rotala. Building it taught me about location services, backend design and, above all, listening to what people really need. It is now in testing on iPhone and Android, and every piece of feedback shapes it.",
+        "tr": "Bir şehri keşfetmek çoğu zaman harita uygulamaları, yorum siteleri ve arkadaş mesajları arasında gidip gelmek demek. Ben hepsini tek yerde toplamak istedim. RouteMe adıyla başladı; zamanla adı, tasarımı ve arkasındaki sunucu yenilendi, Rotala oldu. Geliştirirken konum servislerini, backend tasarımını ve en önemlisi gerçek ihtiyacı dinlemeyi öğrendim. Şu an iPhone ve Android'de test aşamasında, gelen her geri bildirim onu şekillendiriyor."
       },
       "cover": "assets/covers/rotala.jpg"
     },
@@ -1027,7 +1027,7 @@ const SITE_DATA = {
       "cover": "assets/covers/derdime_ayet.jpg"
     }
   ],
-  "latest_work": ["Çelik Mermer", "Mehmet Karcı Su Tesisat", "Tiger Fitness"],
+  "latest_work": ["Rotala", "Çelik Mermer", "Mehmet Karcı Su Tesisat"],
   // "Yaptığım siteler" bölümündeki A4 kâğıtlar. Görsel: assets/sites/<slug>.jpg (tools/shoot.js üretir).
   // frame:true => görsel yoksa canlı siteyi kâğıdın içinde gösterir (siteniz iframe'e izin veriyorsa).
   "site_shots": [
